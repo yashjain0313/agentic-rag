@@ -1,0 +1,178 @@
+.app {
+  --paper: #faf9f5;
+  --surface: #fff;
+  --tile: #fffefa;
+  --ink: #292722;
+  --muted: #716f69;
+  --line: #e2dfd7;
+  --wash: #efede6;
+  --accent: #d55420;
+  --shadow: #57350e0c;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.app.dark {
+  color-scheme: dark;
+  --paper: #1c1b19;
+  --surface: #2b2926;
+  --tile: #242320;
+  --ink: #f9f4eb;
+  --muted: #b9b3aa;
+  --line: #45413b;
+  --wash: #38342d;
+  --accent: #ff935a;
+  --shadow: #0002;
+}
+header, nav, .brand, .tools, .dialog-heading, .answer-label, .loading, .error {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding: 0 clamp(24px, 4vw, 72px);
+  height: 80px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -.045em; gap: 10px }
+.brand img { width: 36px }
+nav { gap: 8px }
+nav button, .dialog-heading button { padding: 10px; min-height: 40px }
+nav button:hover, .dialog-heading button:hover, .entry:hover, .copy:hover { background: var(--wash) }
+.new { margin-left: 10px; background: var(--ink); color: var(--paper); padding-inline: 17px }
+.new:hover { background: var(--ink); opacity: .87 }
+main { width: min(752px, 100% - 48px); margin: auto; padding: 48px 0 10vh }
+.welcome { text-align: center }
+.landscape {
+  display: block;
+  width: 84%;
+  height: auto;
+  aspect-ratio: 4.3;
+  object-fit: cover;
+  margin: 0 auto 23px;
+  filter: brightness(1.025);
+  mix-blend-mode: multiply;
+}
+.dark .landscape { mix-blend-mode: screen; filter: brightness(1.025) invert(1) hue-rotate(180deg) }
+h1 { font-size: clamp(36px, 4.4vw, 54px) }
+.subtitle { color: var(--muted); margin-top: 12px; letter-spacing: -.01em }
+form {
+  margin-top: 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 21px 16px 15px 22px;
+  box-shadow: 0 2px 5px var(--shadow), 0 12px 32px var(--shadow);
+}
+form:focus-within { border-color: color-mix(in srgb, var(--accent) 65%, var(--line)) }
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 59px;
+  max-height: 26vh;
+  field-sizing: content;
+  resize: none;
+  outline: none;
+  font-size: 17px;
+}
+textarea::placeholder { color: var(--muted) }
+.tools { margin-top: 5px; justify-content: space-between }
+.routing { color: var(--muted); min-height: 36px; font-size: 13px; gap: 7px }
+.routing:hover, .copy:hover { color: var(--ink) }
+.routing svg:first-child { color: var(--accent); transform: rotate(90deg) }
+.routing svg:last-child { width: 15px }
+.send { background: #dc5720; color: white; border-radius: 50%; width: 42px; height: 42px }
+.send svg { width: 23px; height: 23px; stroke-width: 2.2 }
+.send:enabled:hover { background: #bb4613; transform: translateY(-1px) }
+section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 23px }
+section button {
+  display: block;
+  text-align: left;
+  padding: 17px 18px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+section button span { display: flex; justify-content: space-between; margin-bottom: 14px }
+section svg:first-child { color: var(--accent); width: 21px; height: 21px }
+section svg:last-child { color: var(--muted); width: 17px }
+section button:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--surface) }
+section button:hover svg { color: var(--accent) }
+
+/* Question detail */
+.reading { margin-top: 0; padding-top: 7vh }
+article { overflow-wrap: anywhere }
+article h1 { font-size: clamp(30px, 4vw, 42px); white-space: pre-wrap }
+.answer-label, .loading, .error { margin: 30px 0 16px; gap: 9px }
+.answer-label { font-weight: 650 }
+.answer-label img { width: 26px }
+.loading { color: var(--muted) }
+.loading svg { color: var(--accent); animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.error { flex-wrap: wrap }
+.error svg, .error button, .clear, .markdown a { color: var(--accent) }
+.copy { color: var(--muted); padding: 8px; margin-left: -8px }
+.markdown { line-height: 1.75 }
+.markdown > * { margin: 0 0 1em }
+.markdown :is(h1, h2, h3) { font: 650 1.25em/1.4 'DM Sans Variable', sans-serif; letter-spacing: -.025em }
+.markdown code, .markdown pre { background: var(--wash); border-radius: 5px; font-size: 14px }
+.markdown code { padding: 2px 4px }
+.markdown pre { padding: 16px; overflow: auto }
+.markdown pre code { padding: 0 }
+.markdown blockquote { border-left: 3px solid var(--accent); padding-left: 16px }
+.markdown table { display: block; overflow-x: auto; border-collapse: collapse }
+.markdown th, .markdown td { border: 1px solid var(--line); padding: 8px; text-align: left }
+
+/* Help and recent questions */
+dialog {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  width: min(460px, 100% - 32px);
+  max-height: 80dvh;
+  padding: 22px 26px;
+}
+dialog::backdrop { background: #211c165c }
+.dialog-heading { justify-content: space-between }
+dialog h2 { font-size: 27px }
+dialog p { font-size: 15px; color: var(--muted); margin: 12px 0 }
+.entry {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 13px 6px;
+  overflow-wrap: anywhere;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+.clear { padding: 14px 0 2px }
+
+@media (max-width: 680px) {
+  header { height: 66px; padding: 0 16px }
+  nav { gap: 2px }
+  nav button span { display: none }
+  .new { padding: 10px; margin-left: 4px }
+  .brand { font-size: 18px; gap: 6px }
+  .brand img { width: 30px }
+  main { width: calc(100% - 36px); padding: 34px 0 44px }
+  .landscape { width: 100%; margin-bottom: 19px }
+  .subtitle { font-size: 14px; margin: 12px auto 0; max-width: 355px; text-wrap: balance }
+  form { margin-top: 24px; padding: 16px 12px 12px 16px; border-radius: 17px }
+  textarea { min-height: 51px; font-size: 16px }
+  section { grid-template-columns: 1fr; gap: 9px; margin-top: 18px }
+  section button { display: flex; justify-content: start; padding: 14px; gap: 12px; font-size: 14px }
+  section button span { display: contents }
+  section svg:last-child { order: 1; margin-left: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none }
+  .loading svg { animation: none }
+}

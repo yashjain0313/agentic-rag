@@ -1,0 +1,32 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/source-serif-4/standard.css';
+
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body {
+  font: 16px/1.5 'DM Sans Variable', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2 {
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-weight: 465;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+button, textarea { color: inherit; font: inherit; background: none; border: none; padding: 0 }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 10px;
+  transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+button:disabled { cursor: default }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+svg { width: 19px; height: 19px; stroke-width: 1.8; flex: none }
+::selection { color: #241910; background: #ffceb1 }
