@@ -18,6 +18,7 @@ allowed_origins.extend(
     for origin in os.getenv("CORS_ORIGINS", "").split(",")
     if origin.strip()
 )
+print("CORS ALLOWED ORIGINS:", allowed_origins)
 
 app.add_middleware(
     CORSMiddleware,
