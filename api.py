@@ -1,19 +1,27 @@
+import os
 from uuid import uuid4
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from pydantic import BaseModel
+
+load_dotenv()
 
 from graph import graph
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
-
-app = FastAPI()
+allowed_origins = ["http://localhost:5173"]
+allowed_origins.extend(
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]

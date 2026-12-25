@@ -15,7 +15,7 @@ const suggestions = [
 ]
 
 const historyKey = 'agentic-rag:history'
-const endpoint = import.meta.env.VITE_ASK_URL || '/ask'
+const endpoint = import.meta.env.VITE_API_URL || import.meta.env.VITE_ASK_URL || '/ask'
 
 function readHistory() {
   try {

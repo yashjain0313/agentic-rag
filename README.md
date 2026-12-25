@@ -60,7 +60,7 @@ Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). T
 
 ## API
 
-The [React app](frontend/src/App.jsx) sends requests to `/ask`. The [Vite development proxy](frontend/vite.config.js) forwards them to FastAPI at `http://127.0.0.1:8000`. For a separate deployment, route `/ask` through the same origin or set `VITE_ASK_URL` to the full endpoint before building and allow the frontend origin in [api.py](api.py).
+The [React app](frontend/src/App.jsx) sends requests to the URL in `VITE_API_URL` (or the legacy `VITE_ASK_URL`), falling back to `/ask`. For local development, the [Vite development proxy](frontend/vite.config.js) forwards `/ask` to FastAPI at `http://127.0.0.1:8000`. For separate deployments, set `VITE_API_URL` to the full backend endpoint ending in `/ask` in the frontend build environment. Configure `CORS_ORIGINS` on the backend as a comma-separated list of frontend origins (for example, `https://your-app.azurestaticapps.net`); do not put the API URL in this CORS list.
 
 | Endpoint | Purpose |
 | --- | --- |
